@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { Moon, Sun } from 'lucide-svelte';
+	import { Moon, Sun } from '@lucide/svelte';
 	import { fly } from 'svelte/transition';
 
-	import { themeToggle } from '$lib/stores/theme.svelte';
+	import { themeToggle } from '#lib/stores/theme.svelte.ts';
 </script>
 
 <button class="rounded-lg p-1 hover:bg-accent/20" onclick={themeToggle.toggle}>

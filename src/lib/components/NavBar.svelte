@@ -1,9 +1,9 @@
 <script lang="ts">
-	import Github from 'lucide-svelte/icons/github';
-	import type { Icon as IconType } from 'lucide-svelte';
+	import type { Component } from 'svelte';
+	import Github from '#lib/components/GithubIcon.svelte';
 </script>
 
-{#snippet navLink(href: string, itemBody: string | typeof IconType)}
+{#snippet navLink(href: string, itemBody: string | Component<{ class?: string }>)}
 	<li>
 		<a {href}>
 			{#if typeof itemBody === 'string'}

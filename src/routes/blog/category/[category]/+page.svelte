@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import PostItem from '$lib/components/PostItem.svelte';
+	import PostItem from '#lib/components/PostItem.svelte';
 	const { data } = $props();
 </script>
 

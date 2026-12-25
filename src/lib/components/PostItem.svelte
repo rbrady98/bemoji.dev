@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { APIPost } from '$lib/types';
-	import SquareChevronRight from 'lucide-svelte/icons/square-chevron-right';
+	import type { APIPost } from '#lib/types.ts';
+	import SquareChevronRight from '@lucide/svelte/icons/square-chevron-right';
 
 	const { post }: { post: APIPost } = $props();
 </script>

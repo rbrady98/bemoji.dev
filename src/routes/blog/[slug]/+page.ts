@@ -1,4 +1,4 @@
-import type { Post } from '$lib/types';
+import type { Post } from '#lib/types.ts';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = async ({ params }) => {

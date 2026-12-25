@@ -1,6 +1,6 @@
 <script lang="ts">
 	const { children } = $props();
-	import BadgeInfo from 'lucide-svelte/icons/badge-info';
+	import BadgeInfo from '@lucide/svelte/icons/badge-info';
 </script>
 
 <aside class="info-callout">

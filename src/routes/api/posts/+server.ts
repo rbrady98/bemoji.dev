@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import type { Post, APIPost } from '$lib/types';
+import type { Post, APIPost } from '#lib/types.ts';
 
 export type { APIPost };
 

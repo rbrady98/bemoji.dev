@@ -1,1 +1,1 @@
-export type { Post } from '$lib/types';
+export type { Post } from '#lib/types.ts';
