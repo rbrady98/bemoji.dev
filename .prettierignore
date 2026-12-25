@@ -2,3 +2,6 @@
 pnpm-lock.yaml
 package-lock.json
 yarn.lock
+
+# mdsvex 1.x syntax (*strong*) differs from CommonMark, prettier would change meaning
+src/lib/posts/*.mdx

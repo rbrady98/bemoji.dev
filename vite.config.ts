@@ -1,36 +1,28 @@
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-import { escapeSvelte, mdsvex } from 'mdsvex';
-import { getSingletonHighlighter } from 'shiki';
+import { mdsvex } from 'mdsvex';
+import { createHighlighter } from 'shiki';
 import { defineConfig } from 'vite';
+
+// mdsvex 1.x needs a synchronous highlighter, so load shiki once up front.
+const highlighter = await createHighlighter({
+	themes: ['catppuccin-mocha'],
+	langs: ['javascript', 'typescript', 'go', 'bash', 'svelte']
+});
 
 export default defineConfig({
 	plugins: [
+		mdsvex({
+			extensions: ['.mdx'],
+			highlight: (code, { lang }) => {
+				// null renders the block as plain code
+				if (!lang || !highlighter.getLoadedLanguages().includes(lang)) return null;
+				return highlighter.codeToHtml(code, { lang, theme: 'catppuccin-mocha' });
+			},
+			smart_punctuation: true
+		}),
 		sveltekit({
 			extensions: ['.svelte', '.mdx'],
-			preprocess: [
-				vitePreprocess(),
-				mdsvex({
-					extensions: ['.mdx'],
-					highlight: {
-						highlighter: async (code, lang) => {
-							const highlighter = await getSingletonHighlighter({
-								themes: ['catppuccin-mocha', 'catppuccin-latte'],
-								langs: ['javascript', 'typescript', 'go', 'bash', 'svelte']
-							});
-							await highlighter.loadLanguage('javascript', 'typescript', 'go', 'bash', 'svelte');
-							const html = escapeSvelte(
-								highlighter.codeToHtml(code, {
-									lang: lang ?? 'text',
-									theme: 'catppuccin-mocha'
-								})
-							);
-							return `{@html \`${html}\` }`;
-						}
-					}
-				})
-			],
 			adapter: adapter()
 		})
 	]

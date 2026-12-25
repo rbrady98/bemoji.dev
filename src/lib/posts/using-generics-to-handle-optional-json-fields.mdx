@@ -226,7 +226,7 @@ The `Optional` type accepts a type parameter so that it can be used to store any
 
 The `Optional` type implements the `Unmarshaler` interface so we can use the standard JSON packages with our type, requirement two; check.
 
-And for our final requirement we need a little understanding of when UnmarshalJSON is called. When unmarshaling into our structs, the methods decoding the JSON (`json.Unmarshal()/Decoder.Decode()`) will check if our type implements the Unmarshaler interface and if it does Go will call our UnmarshalJSON method but it only does this if a matching field name is found in the input. So if we dont supply the field name for the optional field in our JSON body then the nothing will happen in the field and most importantly it will be initialised with the **zero value**. So basically, if you provide the field in the JSON body then `Optional.Valid` will be true otherwise it will be false and we are now able to differentiate between nil and undefined.
+And for our final requirement we need a little understanding of when UnmarshalJSON is called. When unmarshaling into our structs, the methods decoding the JSON (`json.Unmarshal()/Decoder.Decode()`) will check if our type implements the Unmarshaler interface and if it does Go will call our UnmarshalJSON method but it only does this if a matching field name is found in the input. So if we dont supply the field name for the optional field in our JSON body then the nothing will happen in the field and most importantly it will be initialised with the *zero value*. So basically, if you provide the field in the JSON body then `Optional.Valid` will be true otherwise it will be false and we are now able to differentiate between nil and undefined.
 
 Let's update our endpoint to use this new optional type and see are we any closer to our goal.
 
@@ -408,6 +408,6 @@ curl --request PATCH \
 
 ## A nice generic use case with a warning
 
-Inspired by **sql.NullString**, we have created our own generic optional json field type. We have seen a nice use case for generics in Go especially if you are still a little skeptical of using generics in Go.However, I will warn you, please do not let this invade your codebase outside of this specific use case, Go is not Rust.
+Inspired by *sql.NullString*, we have created our own generic optional json field type. We have seen a nice use case for generics in Go especially if you are still a little skeptical of using generics in Go.However, I will warn you, please do not let this invade your codebase outside of this specific use case, Go is not Rust.
 
 If you want to copy this code you can take it here from this [gist](https://gist.github.com/rbrady98/aa9c6e2b07ef9d1717504a2f6d450110)
