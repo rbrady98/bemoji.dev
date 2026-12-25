@@ -4,17 +4,6 @@
 		<meta charset="utf-8" />
 		<link rel="shortcut icon" href="%sveltekit.assets%/favicons/favicon.ico" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>bemoji.dev</title>
-		<script>
-			if (
-				localStorage.theme === 'dark' ||
-				(!localStorage.theme && window.matchMedia('(prefers-color-scheme: dark)').matches)
-			) {
-				document.documentElement.classList.add('dark');
-			} else {
-				document.documentElement.classList.remove('dark');
-			}
-		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

@@ -2,6 +2,14 @@
 	const { data } = $props();
 </script>
 
+<svelte:head>
+	<title>bemoji.dev</title>
+	<meta
+		name="description"
+		content="Rían Brady, a software engineer from Ireland, writing about Go, Svelte, Neovim and keyboard-based development."
+	/>
+</svelte:head>
+
 <div class="wrapper flow">
 	<section>
 		<h1>Hi, I'm Rían</h1>
@@ -11,10 +19,10 @@
 		</p>
 	</section>
 
-	<h5 class="">Latest blog posts</h5>
+	<h2 class="section-title">Latest blog posts</h2>
 
 	{#if data.posts.length === 0}
-		<p class="">Well... There aren't any.</p>
+		<p>Well... There aren't any.</p>
 	{:else}
 		<section style="margin-bottom: var(--spacing);">
 			{#each data.posts as post (post.slug)}
@@ -35,3 +43,12 @@
 		</section>
 	{/if}
 </div>
+
+<style>
+	.section-title {
+		font-family: var(--ff-base);
+		font-size: var(--fs-300);
+		line-height: 1.5;
+		color: inherit;
+	}
+</style>

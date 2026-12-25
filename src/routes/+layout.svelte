@@ -1,4 +1,7 @@
-<script>
+<script lang="ts">
+	import '@fontsource-variable/inter/opsz.css';
+	import '@fontsource-variable/inter/opsz-italic.css';
+	import '@fontsource/voltaire';
 	import '../app.css';
 	import NavBar from '#lib/components/NavBar.svelte';
 
@@ -6,4 +9,6 @@
 </script>
 
 <NavBar />
-{@render children()}
+<main>
+	{@render children()}
+</main>

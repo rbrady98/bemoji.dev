@@ -3,9 +3,9 @@
 	import Github from '#lib/components/GithubIcon.svelte';
 </script>
 
-{#snippet navLink(href: string, itemBody: string | Component<{ class?: string }>)}
+{#snippet navLink(href: string, itemBody: string | Component<{ class?: string }>, label?: string)}
 	<li>
-		<a {href}>
+		<a {href} aria-label={label}>
 			{#if typeof itemBody === 'string'}
 				{itemBody}
 			{:else}
@@ -19,9 +19,9 @@
 <header class="wrapper">
 	<nav>
 		<ul>
-			{@render navLink('/', '🅱️')}
+			{@render navLink('/', '🅱️', 'Home')}
 			{@render navLink('/blog', 'Blog')}
-			{@render navLink('https://github.com/rbrady98', Github)}
+			{@render navLink('https://github.com/rbrady98', Github, 'GitHub')}
 		</ul>
 	</nav>
 </header>

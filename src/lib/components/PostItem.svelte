@@ -6,7 +6,6 @@
 </script>
 
 <article>
-	<a href={`/blog/${post.slug}`} aria-label={post.title}></a>
 	<div>
 		<SquareChevronRight class="chevron" />
 		<h3>

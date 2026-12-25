@@ -6,8 +6,13 @@
 	const categories = $derived([...new Set(data.posts.flatMap((p) => p.categories))]);
 </script>
 
+<svelte:head>
+	<title>Posts | bemoji.dev</title>
+	<meta name="description" content="All posts on bemoji.dev, grouped by category." />
+</svelte:head>
+
 {#if data.posts.length === 0}
-	<h1 class="">Tumbleweeds...</h1>
+	<h1>Tumbleweeds...</h1>
 {:else}
 	<div class="wrapper columns">
 		<section>

@@ -4,8 +4,13 @@
 	const { data } = $props();
 </script>
 
-<main class="wrapper">
-	<h1 class="">{page.params.category}</h1>
+<svelte:head>
+	<title>{page.params.category} posts | bemoji.dev</title>
+	<meta name="description" content="Posts about {page.params.category} on bemoji.dev." />
+</svelte:head>
+
+<div class="wrapper">
+	<h1>{page.params.category}</h1>
 	<section>
 		<ul class="unstyled-list">
 			{#each data.posts as post (post.slug)}
@@ -15,4 +20,4 @@
 			{/each}
 		</ul>
 	</section>
-</main>
+</div>

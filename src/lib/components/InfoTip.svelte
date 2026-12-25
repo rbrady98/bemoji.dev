@@ -7,7 +7,7 @@
 	<div class="callout-badge">
 		<BadgeInfo size={48} color="var(--primary)" fill="var(--bg-color)" />
 	</div>
-	<div class="">
+	<div>
 		{@render children?.()}
 	</div>
 </aside>
