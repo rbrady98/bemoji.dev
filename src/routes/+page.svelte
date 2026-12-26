@@ -42,9 +42,7 @@
 	}
 
 	.section-title {
-		font-family: var(--ff-base);
-		font-size: var(--fs-300);
-		line-height: 1.5;
-		color: inherit;
+		font-size: var(--fs-500);
+		color: var(--text-headers);
 	}
 </style>
