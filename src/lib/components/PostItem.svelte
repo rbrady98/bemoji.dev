@@ -3,29 +3,22 @@
 	import { formatDate } from '#lib/format.ts';
 	import SquareChevronRight from '@lucide/svelte/icons/square-chevron-right';
 
-	// `meta` picks what goes under the summary: the date or the category tags
-	const { post, meta = 'date' }: { post: APIPost; meta?: 'date' | 'categories' } = $props();
+	const { post }: { post: APIPost } = $props();
 </script>
 
 <article>
-	<div class="title">
-		<span class="chevron"><SquareChevronRight /></span>
-		<h3>
-			<a href={`/blog/${post.slug}`}>
-				{post.title}
-			</a>
-		</h3>
+	<div class="head">
+		<div class="title">
+			<span class="chevron"><SquareChevronRight size={20} /></span>
+			<h3>
+				<a href={`/blog/${post.slug}`}>
+					{post.title}
+				</a>
+			</h3>
+		</div>
+		<time datetime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
 	</div>
-	<p>{post.summary}</p>
-	{#if meta === 'categories'}
-		<ul class="category-list">
-			{#each post.categories as category (category)}
-				<li>{category}</li>
-			{/each}
-		</ul>
-	{:else}
-		<p><time datetime={post.publishedAt}>{formatDate(post.publishedAt)}</time></p>
-	{/if}
+	<p class="summary">{post.summary}</p>
 </article>
 
 <style>
@@ -33,19 +26,26 @@
 		position: relative;
 		display: flex;
 		flex-direction: column;
-		gap: var(--spacing);
-		margin-top: var(--spacing);
-		padding: var(--spacing);
-		background-color: var(--bg-surface);
-		border-radius: var(--border-radius);
-
-		&:hover,
-		&:focus-within {
-			background-color: hsl(from var(--bg-surface) h s 25%);
-		}
+		gap: 0.375rem;
+		padding-block: 1.25rem;
+		border-top: 1px solid var(--border-subtle);
 	}
 
-	/* the title link stretches over the whole card, so the card is one link */
+	.head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		column-gap: var(--spacing);
+		row-gap: 0.25rem;
+	}
+
+	time {
+		font-size: 0.875rem;
+		opacity: 0.7;
+	}
+
+	/* the title link stretches over the whole row, so the row is one link */
 	a::before {
 		content: '';
 		position: absolute;
@@ -55,11 +55,20 @@
 	.title {
 		display: flex;
 		align-items: center;
-		gap: var(--spacing);
+		gap: 0.75rem;
 	}
 
-	p {
+	h3 {
+		font-size: var(--fs-500);
+	}
+
+	.summary {
 		font-size: var(--fs-300);
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		overflow: hidden;
 	}
 
 	.chevron {
@@ -69,6 +78,13 @@
 
 	article:hover .chevron {
 		transform: translateX(4px);
+	}
+
+	article:hover a,
+	article:focus-within a {
+		color: var(--accent-hover);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
 	}
 
 	@media (prefers-reduced-motion: reduce) {

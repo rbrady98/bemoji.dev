@@ -29,7 +29,7 @@
 		<ul class="unstyled-list latest">
 			{#each data.posts as post (post.slug)}
 				<li>
-					<PostItem {post} meta="categories" />
+					<PostItem {post} />
 				</li>
 			{/each}
 		</ul>

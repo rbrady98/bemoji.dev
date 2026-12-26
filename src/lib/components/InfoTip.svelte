@@ -5,7 +5,7 @@
 
 <aside class="info-callout">
 	<div class="callout-badge">
-		<BadgeInfo size={48} color="var(--primary)" fill="var(--bg-color)" />
+		<BadgeInfo size={48} color="var(--accent)" fill="var(--bg-color)" />
 	</div>
 	<div>
 		{@render children?.()}
@@ -18,17 +18,17 @@
 		margin-inline-start: 1.5rem;
 		padding-block: 1.5rem;
 		padding-inline: 3rem 1.5rem;
-		background-color: hsl(from var(--primary) h s 30%);
-		border-inline-start: 4px solid var(--primary);
+		background-color: oklch(from var(--accent) 0.38 calc(c * 0.7) h);
+		border-inline-start: 4px solid var(--accent);
 		border-radius: var(--border-radius);
 
-		/* links come from the post markup, so they need :global; 4.9:1 on this background */
+		/* links come from the post markup, so they need :global; about 6:1 on this background */
 		& :global(a) {
-			color: hsl(from var(--primary) h s 75%);
+			color: oklch(from var(--accent) 0.84 c h);
 
 			&:hover,
 			&:focus-visible {
-				color: hsl(from var(--primary) h s 90%);
+				color: oklch(from var(--accent) 0.93 c h);
 			}
 		}
 

@@ -64,11 +64,13 @@ h6 {
 :root {
 	color-scheme: dark;
 
-	--text-headers: hsl(250, 5%, 98%);
-	--text-body: hsl(250, 5%, 90%);
-	--bg-color: hsl(250, 5%, 20%);
-	--primary: hsl(268, 18%, 65%);
-	--bg-surface: hsl(from var(--bg-color) h s 23%);
+	/* all colours are OKLCH: L is perceptual lightness, so equal L steps look equal */
+	--text-headers: oklch(0.98 0.002 294);
+	--text-body: oklch(0.92 0.004 294);
+	--bg-color: oklch(0.3 0.01 294);
+	--border-subtle: color-mix(in oklch, var(--text-body) 14%, transparent);
+	--accent: oklch(0.76 0.06 306);
+	--accent-hover: oklch(from var(--accent) calc(l + 0.1) c h);
 
 	--ff-base: 'Inter Variable', system-ui, sans-serif;
 	--ff-accent: 'Voltaire', system-ui, sans-serif;
@@ -105,12 +107,12 @@ h3 {
 
 h1 {
 	font-size: var(--fs-700);
-	color: var(--primary);
+	color: var(--accent);
 }
 
 h2 {
 	font-size: var(--fs-600);
-	color: var(--primary);
+	color: var(--accent);
 }
 
 h3 {
@@ -119,11 +121,11 @@ h3 {
 }
 
 a {
-	color: var(--primary);
+	color: var(--accent);
 
 	&:hover,
 	&:focus-visible {
-		color: hsl(from var(--primary) h s 80%);
+		color: var(--accent-hover);
 	}
 }
 
@@ -169,7 +171,7 @@ pre code {
 
 .category-list li {
 	padding: 0.25rem 0.5rem;
-	border: 1px solid var(--primary);
+	border: 1px solid var(--accent);
 	border-radius: var(--border-radius);
 }
 
