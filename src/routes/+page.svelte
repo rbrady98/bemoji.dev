@@ -15,10 +15,9 @@
 <div class="wrapper flow">
 	<section>
 		<h1>Hi, I'm Rían</h1>
-		<p>
-			I'm a software engineer from Ireland.<br />Interested in Go, Svelte, Neovim and keyboard-based
-			development.<br />Writing about learning, projects and mistakes.
-		</p>
+		<p>I'm a software engineer living in Amsterdam.</p>
+		<p>I've been writing Go for 7 years and love to help people write better Go.</p>
+		<p>Beyond Go, I love learning about DevEx, Platform Engineering and Kubernetes</p>
 	</section>
 
 	<h2 class="section-title">Latest blog posts</h2>
