@@ -1,10 +1,11 @@
 <script lang="ts">
 	// Lucide 1.x removed brand icons, so this is the GitHub mark from Octicons (MIT).
-	let { class: className }: { class?: string } = $props();
+	let { size = 24 }: { size?: number } = $props();
 </script>
 
 <svg
-	class={className}
+	width={size}
+	height={size}
 	viewBox="0 0 16 16"
 	fill="currentColor"
 	aria-hidden="true"

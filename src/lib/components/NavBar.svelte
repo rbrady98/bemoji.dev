@@ -3,14 +3,14 @@
 	import Github from '#lib/components/GithubIcon.svelte';
 </script>
 
-{#snippet navLink(href: string, itemBody: string | Component<{ class?: string }>, label?: string)}
+{#snippet navLink(href: string, itemBody: string | Component<{ size?: number }>, label?: string)}
 	<li>
 		<a {href} aria-label={label}>
 			{#if typeof itemBody === 'string'}
 				{itemBody}
 			{:else}
 				{@const Icon = itemBody}
-				<Icon class="nav-icon" />
+				<Icon size={20} />
 			{/if}
 		</a>
 	</li>
@@ -25,3 +25,23 @@
 		</ul>
 	</nav>
 </header>
+
+<style>
+	nav {
+		font-family: var(--ff-accent);
+		margin-bottom: 2rem;
+	}
+
+	ul {
+		list-style: none;
+		padding-inline-start: 0;
+		display: flex;
+		align-items: center;
+		gap: var(--spacing);
+	}
+
+	a {
+		font-size: var(--fs-300);
+		text-decoration: none;
+	}
+</style>

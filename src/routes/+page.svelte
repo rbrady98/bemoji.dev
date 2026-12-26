@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
+	import PostItem from '#lib/components/PostItem.svelte';
 	let { data }: PageProps = $props();
 </script>
 
@@ -25,27 +26,21 @@
 	{#if data.posts.length === 0}
 		<p>Well... There aren't any.</p>
 	{:else}
-		<section style="margin-bottom: var(--spacing);">
+		<ul class="unstyled-list latest">
 			{#each data.posts as post (post.slug)}
-				<article class="flow">
-					<h3>
-						<a href={`/blog/${post.slug}`}>
-							{post.title}
-						</a>
-					</h3>
-					<p>{post.summary}</p>
-					<ul class="category-list">
-						{#each post.categories as category (category)}
-							<li>{category}</li>
-						{/each}
-					</ul>
-				</article>
+				<li>
+					<PostItem {post} meta="categories" />
+				</li>
 			{/each}
-		</section>
+		</ul>
 	{/if}
 </div>
 
 <style>
+	.latest {
+		margin-bottom: var(--spacing);
+	}
+
 	.section-title {
 		font-family: var(--ff-base);
 		font-size: var(--fs-300);

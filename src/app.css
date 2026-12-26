@@ -62,6 +62,8 @@ h6 {
 }
 
 :root {
+	color-scheme: dark;
+
 	--text-headers: hsl(250, 5%, 98%);
 	--text-body: hsl(250, 5%, 90%);
 	--bg-color: hsl(250, 5%, 20%);
@@ -140,43 +142,6 @@ pre code {
 	tab-size: 2;
 }
 
-article {
-	position: relative;
-	margin-top: var(--spacing);
-	padding: var(--spacing);
-	background-color: var(--bg-surface);
-	border-radius: var(--border-radius);
-
-	a::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-	}
-
-	&:hover,
-	&:focus-within {
-		background-color: hsl(from var(--bg-surface) h s 25%);
-	}
-}
-
-nav {
-	font-family: var(--ff-accent);
-	margin-bottom: 2rem;
-}
-
-nav ul {
-	list-style: none;
-	padding-inline-start: 0;
-	display: flex;
-	align-items: center;
-	gap: var(--spacing);
-}
-
-nav ul a {
-	font-size: var(--fs-300);
-	text-decoration: none;
-}
-
 .wrapper {
 	width: min(100% - 3rem, 65ch);
 	margin-inline: auto;
@@ -198,11 +163,6 @@ nav ul a {
 	padding: 0.25rem 0.5rem;
 	border: 1px solid var(--primary);
 	border-radius: var(--border-radius);
-}
-
-.nav-icon {
-	width: 20px;
-	height: 20px;
 }
 
 .unstyled-list {

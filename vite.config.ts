@@ -23,6 +23,16 @@ export default defineConfig({
 		}),
 		sveltekit({
 			extensions: ['.svelte', '.mdx'],
+			onwarn: (warning, handler) => {
+				// shiki puts tabindex="0" on <pre> so keyboard users can scroll code blocks, keep it
+				if (
+					warning.code === 'a11y_no_noninteractive_tabindex' &&
+					warning.filename?.endsWith('.mdx')
+				) {
+					return;
+				}
+				handler(warning);
+			},
 			adapter: adapter()
 		})
 	]
