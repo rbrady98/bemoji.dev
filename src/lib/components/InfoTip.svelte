@@ -22,6 +22,16 @@
 		border-inline-start: 4px solid var(--primary);
 		border-radius: var(--border-radius);
 
+		/* links come from the post markup, so they need :global; 4.9:1 on this background */
+		& :global(a) {
+			color: hsl(from var(--primary) h s 75%);
+
+			&:hover,
+			&:focus-visible {
+				color: hsl(from var(--primary) h s 90%);
+			}
+		}
+
 		& .callout-badge {
 			position: absolute;
 			top: -13px;

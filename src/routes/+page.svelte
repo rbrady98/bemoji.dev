@@ -1,5 +1,6 @@
 <script lang="ts">
-	const { data } = $props();
+	import type { PageProps } from './$types';
+	let { data }: PageProps = $props();
 </script>
 
 <svelte:head>

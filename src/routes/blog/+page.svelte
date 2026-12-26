@@ -1,9 +1,17 @@
 <script lang="ts">
+	import type { PageProps } from './$types';
+	import { resolve } from '$app/paths';
+	import { slugify } from '#lib/format.ts';
 	import PostItem from '#lib/components/PostItem.svelte';
 
-	const { data } = $props();
+	let { data }: PageProps = $props();
 
-	const categories = $derived([...new Set(data.posts.flatMap((p) => p.categories))]);
+	// one entry per slug, so "Go" and "go" are the same category
+	const categories = $derived([
+		...new Map(
+			data.posts.flatMap((p) => p.categories).map((name) => [slugify(name), name])
+		).entries()
+	]);
 </script>
 
 <svelte:head>
@@ -29,10 +37,13 @@
 		<section>
 			<h2 style="margin-bottom: var(--spacing)">Categories</h2>
 			<ul class="category-list flex-wrap">
-				{#each categories as category (category)}
+				{#each categories as [slug, name] (slug)}
 					<li>
-						<a href={`blog/category/${category}`} style="text-decoration: none;">
-							{category}
+						<a
+							href={resolve('/blog/category/[category]', { category: slug })}
+							style="text-decoration: none;"
+						>
+							{name}
 						</a>
 					</li>
 				{/each}

@@ -1,7 +1,8 @@
 <script lang="ts">
+	import type { PageProps } from './$types';
 	import { formatDate } from '#lib/format.ts';
 
-	const { data } = $props();
+	let { data }: PageProps = $props();
 
 	const Post = $derived(data.post);
 	const metadata = $derived(data.metadata);
