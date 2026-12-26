@@ -29,6 +29,7 @@
 <style>
 	nav {
 		font-family: var(--ff-accent);
+		margin-top: 1rem;
 		margin-bottom: 2rem;
 	}
 
