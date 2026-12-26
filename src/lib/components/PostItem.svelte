@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { APIPost } from '#lib/types.ts';
+	import { formatDate } from '#lib/format.ts';
 	import SquareChevronRight from '@lucide/svelte/icons/square-chevron-right';
 
 	const { post }: { post: APIPost } = $props();
@@ -15,7 +16,7 @@
 		</h3>
 	</div>
 	<p>{post.summary}</p>
-	<p>{post.publishedAt}</p>
+	<p><time datetime={post.publishedAt}>{formatDate(post.publishedAt)}</time></p>
 </article>
 
 <style>

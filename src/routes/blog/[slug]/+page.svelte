@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { formatDate } from '#lib/format.ts';
+
 	const { data } = $props();
 
 	const Post = $derived(data.post);
@@ -13,7 +15,7 @@
 <div class="wrapper flow">
 	<div>
 		<h1>{metadata.title}</h1>
-		<p>{metadata.publishedAt}</p>
+		<p><time datetime={metadata.publishedAt}>{formatDate(metadata.publishedAt)}</time></p>
 	</div>
 
 	<Post />
